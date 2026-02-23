@@ -1,0 +1,2 @@
+cd C:\xampp\htdocs\pokemon_api\src\public
+php -S localhost:8000

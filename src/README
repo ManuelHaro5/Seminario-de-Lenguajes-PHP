@@ -1,0 +1,20 @@
+Nosotros realizamos las request con una extension de VisualStudio llamada REST Client. 
+Lo aclaramos debido a que un ayudante nos habia dicho que a la hora de entregar el trabajo, aclaremos que utilizamos eso.
+
+Para la segunda parte del trabajo:
+- Modificaciones en el back: creamos un endpoint BuscarId que a partir del nombre de usuario busca el Id del usuario y lueego en el front lo guardamos en LocalStorage. Y creamos la funcion obtenerCartasEnManoCompletas que es como la funcion obtenerCartasEnMano pero en ese endpoint solo obteniamos el atributo: 
+    GET /usuarios/{usuario}/partidas/{partida}/cartas indica los atributos de las cartas que quedan en mano del usuario. Si el usuario es = 1 se supone al jugador servidor
+Nosotros ahora obtenemos toda la carta.
+
+    - En el routes utilizamos la ruta al BuscarId:
+    
+        $app->get('/buscarId/{nombreusuario}', [$userController, 'obtenerIdUsuario']);        
+
+    - En el routes utilizamos la ruta al endpoint de buscar la carta completa de esta forma:
+
+        $app->get('/usuarios/{idusuario}/partidas/{partida}/cartas-en-mano', [$CartaController, 'obtenerCartasEnManoCompletas'])
+            ->add(function ($request, $handler) use ($middleware) {
+                 return $middleware->verificarToken($request, $handler);
+         });
+
+Muchas gracias.
